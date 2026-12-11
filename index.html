@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>For Taimas 💌</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="desktop">
+      <div class="icon" onclick="openWindow('photos')">
+        <img src="icons/photo-book.png" alt="photos">
+        <!-- <div class="icon-picture">📁</div> -->
+        <p>our photos</p>
+      </div>
+      <div class="icon" onclick="openWindow('music_tracks')">
+        <img src="icons/music.png" alt="music">
+        <!-- <div class="icon-picture">🎵</div> -->
+        <p>music</p>
+      </div>  
+      <div class="icon" onclick="openWindow('presents')">
+        <img src="icons/gift-box.png" alt="present">
+        <!-- <div class="icon-picture">🎁</div> -->
+        <p>present</p>
+      </div>
+      <div class="icon" onclick="openWindow('trivia')">
+        <img src="icons/marriage.png" alt="question">
+        <!-- <div class="icon-picture">❓</div> -->
+        <p>trivia</p>
+      </div>
+      <div class="icon" onclick="openWindow('wrapped')">
+        <img src="icons/calendar.png" alt="calendar">
+        <!-- <div class="icon-picture">✨</div> -->
+        <p>wrapped</p>
+      </div>
+    </div>
+    <div class="taskbar">
+      <img src="icons/mail.png" alt="mail">
+      <!-- <div class="start-button">💌 Start</div> -->
+      <div id="clock">00:00</div>
+    </div>
+
+    <div class="window hidden" id="photos">
+      <div class="title-bar">
+        <span>📁 our photos</span>
+        <button onclick="closeWindow('photos')"><img src="icons/wrong.png" alt="Photos"></button>
+      </div>
+      <div class="window-content">
+        <div class="slideshow">
+          <div class="polaroid">
+            <img id="slide-img" src="photos/photo_1.jpg" alt="Our photo">
+            <p id="slide-caption">singapore airport!</p>
+          </div>
+          <div class="slide-controls">
+            <button onclick="prevPhoto()">&lt;</button>
+            <span id="slide-counter">1 / 8</span>
+            <button onclick="nextPhoto()">&gt;</button>
+          </div>
+        </div>
+        <!-- <div class="gallery">
+          <figure>
+            <img src="photos/photo_1.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_2.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_3.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_4.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_5.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_6.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_7.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/photo_8.jpg">
+            <figcaption>Singapore!</figcaption>
+          </figure>
+        </div> -->
+      </div>
+    </div>
+
+    <div class="window hidden" id="music_tracks">
+      <div class="title-bar">
+        <span> <img src="icons/music.png" class="title-icon"> music</span>
+        <button onclick="closeWindow('music_tracks')"><img src="icons/wrong.png" alt="Photos"></button>
+      </div>
+      <div class="window-content">
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1dGr1c8CrMLDpV6mPbImSI?utm_source=generator&si=e289aa46ec0042e4" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <p>song that i think is about us &lt3</p>
+      </div>
+    </div>
+
+    <div class="window hidden" id="presents">
+      <div class="title-bar">
+        <span>🎁 presents</span>
+        <button onclick="closeWindow('presents')"><img src="icons/wrong.png" alt="photos"></button>
+      </div>
+      <div class="window-content">
+        <p>i hope it was delivered by now!</p>
+      </div>
+    </div>
+
+    <div class="window hidden" id="trivia">
+      <div class="title-bar">
+        <span>❓ trivia</span>
+        <button onclick="closeWindow('trivia')"><img src="icons/wrong.png" alt="photos"></button>
+      </div>
+      <div class="window-content trivia-content">
+        <!-- The quiz: one question at a time -->
+        <div id="trivia-quiz">
+          <p id="trivia-counter" class="trivia-counter">Question 1 / 7</p>
+          <p id="trivia-question" class="trivia-question"></p>
+          <div id="trivia-answers" class="trivia-answers"></div>
+          <p id="trivia-note" class="trivia-note hidden"></p>
+          <button id="trivia-next" class="pixel-btn hidden" onclick="nextQuestion()">next &gt;</button>
+        </div>
+        <!-- The result screen, shown at the end -->
+        <div id="trivia-result" class="hidden">
+          <p class="trivia-question">Your score:</p>
+          <p id="trivia-score" class="trivia-score"></p>
+          <p id="trivia-message" class="trivia-note"></p>
+          <button class="pixel-btn" onclick="restartTrivia()">Play again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window hidden" id="wrapped">
+      <div class="title-bar">
+        <span>✨ wrapped - 2026</span>
+        <button onclick="closeWindow('wrapped')"><img src="icons/wrong.png" alt="Photos"></button>
+      </div>
+      <div class="window-content">
+        <p>wrapped coming soon...</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
